@@ -39,10 +39,13 @@ const familyDetails = [
   { label: "Siblings", value: "1 Sister (Married)", Icon: PeopleIcon },
 ];
 
+// Four photos (five with the hero): a 2x2 on desktop. Chosen by rank, and
+// ordered so traditional and outdoor shots alternate down the mobile scroll.
 const galleryPhotos = [
-  { id: 1, src: "/biodata/gallery-1.jpg" },
-  { id: 2, src: "/biodata/gallery-2.jpg" },
-  { id: 3, src: "/biodata/gallery-3.jpg" },
+  { id: 3, src: "/biodata/gallery-3.jpg" }, // white kurta, full length
+  { id: 4, src: "/biodata/gallery-4.jpg" }, // valley viewpoint
+  { id: 8, src: "/biodata/gallery-8.jpg" }, // kurta + dupatta portrait
+  { id: 6, src: "/biodata/gallery-6.jpg" }, // lakeside
 ];
 
 export default function BiodataPage() {
@@ -334,9 +337,9 @@ function Gallery() {
         <Reveal>
           <Eyebrow>Gallery</Eyebrow>
         </Reveal>
-        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2">
           {galleryPhotos.map((photo, i) => (
-            <Reveal key={photo.id} delayMs={i * 160} variant="image">
+            <Reveal key={photo.id} delayMs={(i % 2) * 160} variant="image">
               <PhotoFrame alt="Gallery photo" aspect="portrait" src={photo.src} />
             </Reveal>
           ))}
